@@ -1,0 +1,4 @@
+{{- /* Inlines an icon from assets/icons/ (Font Awesome Free). Expects the file name without .svg. */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}
+{{ .Content | safeHTML }}
+{{- end -}}

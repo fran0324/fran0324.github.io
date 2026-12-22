@@ -2,6 +2,19 @@
 # Fields: title, context, dates, summary (Markdown allowed),
 # and links: a list of { label, url } pairs (optional).
 
+- title: MKRT (MegaKernel RunTime)
+  context: CS 2430 final project, Harvard, with Enzo Carminati and Mahdi Nassereddine
+  dates: Fall 2026
+  summary: >-
+    A GPU runtime that runs a whole π0.5 robot-policy inference (vision
+    encoder, language-model prefix and all ten denoising steps) as one
+    persistent kernel launch, in place of the thousands of small kernels that
+    the FlashRT runtime replays. It reproduces FlashRT's FP8 arithmetic bit
+    for bit, so the gain comes only from scheduling and data movement: on an
+    RTX 4090 laptop GPU with two cameras, GPU time per call fell from 31.8 ms
+    to 25.0 ms. A generator derives each GPU's plan from measurements of the
+    device.
+
 - title: LLM translation of game rules
   context: MIT 9.660, Computational Cognitive Science
   dates: Nov – Dec 2025

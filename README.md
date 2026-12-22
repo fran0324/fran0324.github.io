@@ -13,7 +13,7 @@ GitHub Actions**.
 | To change…                              | Edit…                        |
 | --------------------------------------- | ---------------------------- |
 | About text on the home page             | `content/_index.md`          |
-| Headline, email, GitHub, LinkedIn, photo | `hugo.toml`                 |
+| Headline, email, Google Scholar, GitHub, LinkedIn, photo | `hugo.toml` |
 | Teaching / Community / Languages lines  | `data/facts.yaml`            |
 | Labs in the Research section            | `data/research.yaml`         |
 | Publications                            | `data/publications.yaml`     |
@@ -76,5 +76,8 @@ and open <http://localhost:1313>. The `-D` flag also shows drafts.
 
 Type: [STIX Two Text](https://github.com/stipub/stixfonts) and
 [Fira Sans](https://github.com/mozilla/Fira), both under the SIL Open Font
-License. Equations are rendered with [KaTeX](https://katex.org) (MIT).
-Copies of the licenses are in `static/fonts/` and `static/lib/katex/`.
+License. Equations are rendered with [KaTeX](https://katex.org) (MIT). The
+Google Scholar, GitHub and LinkedIn icons are from
+[Font Awesome Free](https://fontawesome.com) (CC BY 4.0).
+Copies of the licenses are in `static/fonts/`, `static/lib/katex/` and
+`assets/icons/`.

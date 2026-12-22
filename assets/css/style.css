@@ -275,8 +275,36 @@ a:focus-visible {
 }
 
 .contacts {
-  align-items: baseline;
+  align-items: center;
+  gap: 0.25rem 0.55rem;
   font: 0.9375rem var(--sans);
+}
+
+.contacts .email {
+  margin-right: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* Profile links shown as icons */
+.contacts .icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 4px;
+  color: var(--ink);
+  text-decoration-line: none;
+}
+
+.contacts .icon:hover {
+  color: var(--link-hover);
+}
+
+.contacts .icon svg {
+  display: block;
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
 }
 
 .bio {
@@ -678,21 +706,39 @@ a:focus-visible {
   .hero {
     grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 26vw, 8rem);
     grid-template-areas:
-      "head photo"
-      "bio  bio";
-    gap: 1.5rem 1.25rem;
+      "name     photo"
+      "contacts contacts"
+      "bio      bio";
+    gap: 1rem 1.25rem;
     padding-top: 1.75rem;
   }
 
+  /* Let the name and the contact row sit in the grid on their own */
   .hero-head {
-    flex-direction: column;
-    align-items: flex-start;
+    display: contents;
+  }
+
+  .hero h1 {
+    grid-area: name;
     align-self: center;
-    gap: 0.75rem;
   }
 
   .contacts {
+    grid-area: contacts;
     font-size: 0.875rem;
+  }
+
+  /* Email on its own line, the icons in a row under it */
+  .contacts .email-item {
+    flex-basis: 100%;
+  }
+
+  .contacts .email-item + li {
+    margin-left: -0.35rem;
+  }
+
+  .bio {
+    margin-top: 0.5rem;
   }
 
   .section {

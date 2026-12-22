@@ -4,13 +4,16 @@
     <h1>{{ site.Title }}</h1>
     <ul class="contacts">
       {{- with site.Params.email }}
-      <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+      <li class="email-item"><a class="email" href="mailto:{{ . }}">{{ . }}</a></li>
+      {{- end }}
+      {{- with site.Params.scholar }}
+      <li><a class="icon" href="{{ . }}" aria-label="Google Scholar" title="Google Scholar">{{ partial "icon.html" "google-scholar" }}</a></li>
       {{- end }}
       {{- with site.Params.github }}
-      <li><a href="https://github.com/{{ . }}">GitHub</a></li>
+      <li><a class="icon" href="https://github.com/{{ . }}" aria-label="GitHub" title="GitHub">{{ partial "icon.html" "github" }}</a></li>
       {{- end }}
       {{- with site.Params.linkedin }}
-      <li><a href="{{ . }}">LinkedIn</a></li>
+      <li><a class="icon" href="{{ . }}" aria-label="LinkedIn" title="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>
       {{- end }}
     </ul>
   </div>
