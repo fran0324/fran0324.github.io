@@ -1,0 +1,21 @@
+# Publications, newest first.
+# Fields: authors (Markdown, so **bold** your own name), title, venue, details,
+# and links: a list of { label, url } pairs (optional).
+
+- authors: "H. Li, **F. Plastina**, H. An, E. C. Hidalgo, A. Pavlic, B. L. Zhong, D. Wu, M. G. Shapiro"
+  title: Cytosolic MagLOV Magnetofluorescence in Mammalian Cell Lines and Primary Neurons
+  venue: bioRxiv
+  details: "2026. Preprint."
+  links:
+    - label: Preprint
+      url: https://doi.org/10.64898/2026.09.08.750273
+
+- authors: "**F. Plastina**"
+  title: Comparative Analysis of Segmentation Models on the Human Visual Diet Dataset
+  venue: The Harvard Undergraduate Research Journal
+  details: "16(1), Fall 2025, pp. 48–54."
+  links:
+    - label: PDF
+      url: https://www.thurj.com/_files/ugd/60508d_f063a57faab44399b0f7056d53ad95cf.pdf
+    - label: Code
+      url: https://github.com/fran0324/Neuro-240-Project

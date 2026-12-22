@@ -1,0 +1,45 @@
+# Research experience, newest first. Shown in the Research section of the home page.
+# Fields: lab, url (optional), institution, role, dates, summary (Markdown allowed).
+
+- lab: Rajan Lab
+  url: https://rajanlab.com
+  institution: Kempner Institute for the Study of Natural and Artificial Intelligence
+  role: Undergraduate researcher
+  dates: Oct 2026 – present
+  summary: >-
+    Representation learning and world modeling in recurrent neural networks
+    trained on cognitive tasks. The goal is to understand how the internal
+    dynamics a network learns relate to neural computation.
+
+- lab: Shapiro Lab
+  url: https://shapirolab.caltech.edu
+  institution: Caltech, Chemical Engineering
+  role: Visiting undergraduate researcher
+  dates: Jun – Aug 2026
+  summary: >-
+    Engineered an optical readout of magnetic fields in mammalian cells and
+    primary neurons, designing plasmids for the magneto-sensitive fluorescent
+    protein MagLOV. Built a Python pipeline for cell segmentation (Cellpose)
+    and time-series analysis to quantify magnetic-field-dependent fluorescence
+    in thousands of cells, with statistical comparison across conditions.
+
+- lab: Cohen Lab
+  url: https://cohenweb.rc.fas.harvard.edu
+  institution: Harvard, Chemistry and Chemical Biology
+  role: Undergraduate researcher
+  dates: Jun 2025 – May 2026
+  summary: >-
+    Independent research with Prof. Adam Cohen on synaptic transmission and
+    plasticity. Developed optogenetic tools to record glutamate, GABA and
+    voltage in neurons simultaneously, using genetically encoded indicators
+    and fluorescence microscopy.
+
+- lab: Human Values Project
+  url: https://zaklab.org/human-values.html
+  institution: Harvard Medical School
+  role: Undergraduate researcher
+  dates: May – Aug 2025
+  summary: >-
+    Designed decision prompts to evaluate where medical experts and AI models
+    align, and where they don't, with human values in psychiatric and clinical
+    decision-making across healthcare contexts.

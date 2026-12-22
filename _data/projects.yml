@@ -1,0 +1,28 @@
+# Selected projects, newest first.
+# Fields: title, context, dates, summary (Markdown allowed),
+# and links: a list of { label, url } pairs (optional).
+
+- title: LLM translation of game rules
+  context: MIT 9.660, Computational Cognitive Science
+  dates: Nov – Dec 2025
+  summary: >-
+    Built a GenLM pipeline that translates natural-language game rules into the
+    Ludax game-description language. Evaluated how faithful the translations
+    are with the Intuitive Gamer Model, comparing its predictions of player
+    behavior on the original and the translated games.
+  links:
+    - label: Write-up (PDF)
+      url: https://github.com/fran0324/MIT-9.660-project/blob/main/Translation_From_Natural_Language_to_Ludax_through_GenLM-3.pdf
+
+- title: Comparing segmentation models
+  context: NEURO 240, Harvard Medical School
+  dates: Feb – May 2025
+  summary: >-
+    Benchmarked ResNet-18, DenseNet-121 and SegFormer-B0 on the Human Visual
+    Diet indoor-scene dataset in PyTorch. SegFormer reached 81% pixel accuracy
+    and 0.60 mIoU, against 74% and 0.50 for DenseNet and 57% and 0.38 for
+    ResNet. Grad-CAM and per-class self-attention maps showed that higher
+    accuracy did not come with more object-focused spatial attention.
+  links:
+    - label: Code
+      url: https://github.com/fran0324/Neuro-240-Project

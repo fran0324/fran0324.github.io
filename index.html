@@ -1,0 +1,122 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>Francesco Plastina</h1>
+    <p class="lede">I study physics and mathematics at Harvard, and I work on how networks of neurons, biological and artificial, learn to compute.</p>
+    <ul class="contact">
+      {% if site.email %}<li><a href="mailto:{{ site.email }}">Email</a></li>{% endif %}
+      {% if site.github_username %}<li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>{% endif %}
+      {% if site.linkedin_url %}<li><a href="{{ site.linkedin_url }}">LinkedIn</a></li>{% endif %}
+    </ul>
+  </div>
+
+  <noscript><style>.portrait { display: none; }</style></noscript>
+  <figure class="portrait">
+    <canvas id="phase" role="img" aria-label="Phase portrait of a two-unit recurrent neural network. Trajectories that start anywhere in the plane spiral onto a single closed loop."></canvas>
+    <figcaption>
+      <p><b>Fig. 1.</b> A two-unit recurrent network, <span class="eq"><i>dx</i>/<i>dt</i> = −<i>x</i> + <i>W</i> tanh <i>x</i></span>. Every state except the exact center ends up on the same loop. Click anywhere in the plot to drop one in.</p>
+      <button type="button" id="drop">Drop a random state</button>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="section" id="about">
+  <h2>About</h2>
+  <div class="body">
+    <p>I'm an undergraduate at Harvard, class of 2028, studying physics and mathematics with a minor in neuroscience.</p>
+
+    <p>My research started at the microscope. In <a href="https://cohenweb.rc.fas.harvard.edu">Adam Cohen's lab</a> I developed optogenetic tools to record glutamate, GABA and voltage in neurons at the same time, to study synaptic transmission and plasticity. At Caltech, in the <a href="https://shapirolab.caltech.edu">Shapiro Lab</a>, I worked on reading out magnetic fields optically inside living cells, using the magneto-sensitive fluorescent protein MagLOV.</p>
+
+    <p>I now work in the <a href="https://rajanlab.com">Rajan Lab</a> at the Kempner Institute on recurrent neural networks trained on cognitive tasks: what they learn to represent, how they model their world, and how their internal dynamics relate to computation in the brain.</p>
+
+    <p>I'm also interested in how AI systems handle decisions that involve human values. At the <a href="https://zaklab.org/human-values.html">Human Values Project</a> at Harvard Medical School I designed decision prompts to test where medical experts and AI models agree, and where they don't, in psychiatric and clinical decisions.</p>
+
+    <dl class="facts">
+      <div>
+        <dt>Teaching</dt>
+        <dd>Course assistant for Quantum Mechanics I in the Harvard Physics Department, since January 2026.</dd>
+      </div>
+      <div>
+        <dt>Community</dt>
+        <dd>Co-president of the Harvard Undergraduate Computational Neuroscience Society. Harvard AI Safety Fellowship.</dd>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>Italian (native) and English.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <h2>Research</h2>
+  <div class="body">
+    {% for item in site.data.research %}
+    <article class="entry">
+      <div class="entry-head">
+        <h3>{% if item.url %}<a href="{{ item.url }}">{{ item.lab }}</a>{% else %}{{ item.lab }}{% endif %}</h3>
+        <p class="when">{{ item.dates }}</p>
+      </div>
+      <p class="where">{{ item.role }}, {{ item.institution }}</p>
+      {{ item.summary | markdownify }}
+    </article>
+    {% endfor %}
+
+    <h3 class="subhead" id="publications">Publications</h3>
+    <ol class="refs">
+      {% for pub in site.data.publications %}
+      <li>
+        {{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}.
+        “{{ pub.title }}.”
+        <cite>{{ pub.venue }}</cite>{% if pub.details %}, {{ pub.details }}{% endif %}
+        {% if pub.links %}
+        <span class="links">{% for link in pub.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+
+    <h3 class="subhead" id="projects">Projects</h3>
+    {% for item in site.data.projects %}
+    <article class="entry">
+      <div class="entry-head">
+        <h4>{{ item.title }}</h4>
+        <p class="when">{{ item.dates }}</p>
+      </div>
+      <p class="where">{{ item.context }}</p>
+      {{ item.summary | markdownify }}
+      {% if item.links %}
+      <p class="links">{% for link in item.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="thoughts">
+  <h2>Thoughts</h2>
+  <div class="body">
+    {% if site.posts.size > 0 %}
+    <ul class="posts">
+      {% for post in site.posts limit: 6 %}
+      <li>
+        <div class="entry-head">
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p class="when"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
+        </div>
+        <p>{{ post.description | default: post.excerpt | strip_html | strip | truncate: 200 }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if site.posts.size > 6 %}
+    <p class="links"><a href="{{ '/thoughts/' | relative_url }}">All {{ site.posts.size }} thoughts</a></p>
+    {% endif %}
+    {% else %}
+    <p>Nothing published yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<script defer src="{{ '/assets/js/phase-portrait.js' | relative_url }}"></script>

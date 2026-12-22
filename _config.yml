@@ -1,0 +1,55 @@
+# Site settings. GitHub Pages reads this file when it builds the site.
+
+title: Francesco Plastina
+tagline: Physics, mathematics and neuroscience
+description: >-
+  Undergraduate at Harvard studying physics and mathematics. I work on how
+  networks of neurons, biological and artificial, learn to compute.
+lang: en
+
+url: "https://fran0324.github.io"
+baseurl: ""
+
+author:
+  name: Francesco Plastina
+
+# Contact links shown on the home page and in the footer.
+# Delete a line (or leave it empty) to hide that link.
+email: plastina.francesco1@gmail.com
+github_username: fran0324
+linkedin_url: https://www.linkedin.com/in/francesco-plastina-08378b31b/
+
+social:
+  name: Francesco Plastina
+  links:
+    - https://github.com/fran0324
+    - https://www.linkedin.com/in/francesco-plastina-08378b31b/
+
+# Posts in _posts/ are published at /thoughts/<title>/
+permalink: /thoughts/:title/
+timezone: America/New_York
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
