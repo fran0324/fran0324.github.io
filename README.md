@@ -6,7 +6,9 @@ site through the workflow in `.github/workflows/hugo.yaml`, so there is
 nothing to compile by hand.
 
 One-time setup on GitHub: **Settings → Pages → Build and deployment → Source →
-GitHub Actions**.
+GitHub Actions**. Until that is set, GitHub publishes its own build of the
+repository after each push and the workflow then publishes the Hugo site over
+it, so the page can show this README for about a minute after a change.
 
 ## Where things live
 

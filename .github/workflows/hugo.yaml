@@ -1,11 +1,21 @@
 # Builds the site with Hugo and publishes it to GitHub Pages on every push to main.
-# Needs Settings > Pages > Source set to "GitHub Actions" (a one-time step).
+# Best with Settings > Pages > Source set to "GitHub Actions" (a one-time step).
 name: Build and deploy
 
 on:
   push:
     branches:
       - main
+  # While Pages > Source is still "Deploy from a branch", GitHub also runs its own
+  # build after each push and publishes it over this one. Running again when that
+  # build finishes puts the Hugo site back. Once Source is "GitHub Actions" this
+  # trigger never fires.
+  workflow_run:
+    workflows:
+      - pages-build-deployment
+      - pages build and deployment
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
