@@ -1,6 +1,7 @@
 # Selected projects, newest first.
 # Fields: title, context, dates, summary (Markdown allowed),
-# and links: a list of { label, url } pairs (optional).
+# and links: a list of { label, url } pairs (optional). For a file you host
+# on the site, put it in static/files/ and write the url as files/name.pdf.
 
 - title: MKRT (MegaKernel RunTime)
   context: CS 2430 final project, Harvard, with Enzo Carminati and Mahdi Nassereddine
@@ -14,6 +15,24 @@
     RTX 4090 laptop GPU with two cameras, GPU time per call fell from 31.8 ms
     to 25.0 ms. A generator derives each GPU's plan from measurements of the
     device.
+
+- title: A Dendrite-Inspired Third Factor for Abstracted Hebbian Learning in ANNs
+  context: Neuro 120 final project, Harvard, with Vandie A. Dumaboc and Diego L. Gonzalez Gauss
+  dates: Spring 2026
+  summary: >-
+    A local learning rule in which Hebbian-Oja plasticity is gated by a signal
+    that tracks increases in a neuron's activity, inspired by evidence that
+    dendrites act as a spike-rate accelerometer. In a single-neuron model the
+    gate bounds the total synaptic change during long unchanging inputs, where
+    plain Hebbian learning keeps accumulating it. In a PCA task the neuron
+    still learns the first principal component, with updates concentrated
+    around changes in activity. The rule does not make Hebbian networks
+    competitive with backpropagation on classification.
+  links:
+    - label: Report (PDF)
+      url: files/neuro120-final-project-2026.pdf
+    - label: Code
+      url: https://github.com/fran0324/Neuro120finalproject
 
 - title: LLM translation of game rules
   context: MIT 9.660, Computational Cognitive Science

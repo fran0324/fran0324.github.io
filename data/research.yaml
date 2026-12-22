@@ -23,6 +23,9 @@
     protein MagLOV. Built a Python pipeline for cell segmentation (Cellpose)
     and time-series analysis to quantify magnetic-field-dependent fluorescence
     in thousands of cells, with statistical comparison across conditions.
+  links:
+    - label: SURF poster
+      url: files/plastina-surf-poster-2026.pdf
 
 - lab: Cohen Lab
   url: https://cohenweb.rc.fas.harvard.edu
