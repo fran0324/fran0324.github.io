@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="page-head">
+  <h1>{{ .Title }}</h1>
+</section>
+
+{{- range .RegularPages.GroupByDate "2006" }}
+<section class="section">
+  <div class="section-head">
+    <h2>{{ .Key }}</h2>
+  </div>
+  {{- range .Pages }}
+  {{- partial "post-row.html" (dict "page" . "dateFormat" "Jan 2") }}
+  {{- end }}
+</section>
+{{- else }}
+<p class="empty">Nothing published yet.</p>
+{{- end }}
+{{ end }}

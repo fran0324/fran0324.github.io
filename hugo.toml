@@ -1,0 +1,34 @@
+# Site settings for Hugo.
+
+baseURL = "https://fran0324.github.io/"
+locale = "en"
+title = "Francesco Plastina"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+  # One line under your name on the home page, and in the browser tab.
+  headline = "Physics, Math, and CS @ Harvard"
+  # Shown to search engines and in link previews.
+  description = "Francesco Plastina studies physics, mathematics and computer science at Harvard, and works at the intersection of neuroscience and AI."
+  # Contact links. Delete a line to hide that link.
+  email = "plastina.francesco1@gmail.com"
+  github = "fran0324"
+  linkedin = "https://www.linkedin.com/in/francesco-plastina-08378b31b/"
+  # Picture on the home page (a file in static/).
+  photo = "img/francesco-plastina.jpg"
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+
+[markup.highlight]
+  # Code colours come from assets/css/style.css.
+  noClasses = false
+
+[markup.goldmark.extensions.passthrough]
+  # Lets you write LaTeX between $...$ (inline) or $$...$$ (own line).
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]

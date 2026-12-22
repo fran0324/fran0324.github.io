@@ -1,13 +1,13 @@
 /* ==========================================================================
    Francesco Plastina — personal site
 
-   Two typefaces: STIX Two Text (the face of scientific journals) for reading,
-   Fira Sans for small labels. Links are "excitation blue" and turn "emission
-   green" when you point at them. Colours live in the variables below; the dark
-   palette is picked automatically from the visitor's system setting.
+   One centred column on an off-white page. STIX Two Text (the typeface of
+   scientific journals) for reading, Fira Sans for small labels. Links are
+   blue and turn green when you point at them. Colours and sizes live in the
+   variables just below the fonts.
    ========================================================================== */
 
-/* ---------- Fonts (self-hosted, see assets/fonts) ---------- */
+/* ---------- Fonts (self-hosted, see static/fonts) ---------- */
 
 @font-face {
   font-family: "STIX Two Text";
@@ -75,15 +75,16 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --paper: #ffffff;
-  --ink: #111a2e;
-  --muted: #55607a;
-  --rule: #d5dae3;
-  --wash: #f3f5f9;
-  --excite: #1c3fd1;   /* links: blue light going in */
-  --emit: #007a52;     /* hover: green light coming out */
+  --paper: #fdfcf9;        /* page background: white with a trace of warmth */
+  --ink: #14233b;          /* text and headings */
+  --muted: #56627a;        /* dates, labels, secondary lines */
+  --rule: #e3e4e1;         /* thin lines between entries */
+  --rule-strong: #a3adbd;  /* the line under each section name */
+  --wash: #f3f2ec;         /* code blocks */
+  --link: #1c3fd1;
+  --link-hover: #007a52;
 
   --tok-keyword: #1c3fd1;
   --tok-string: #007a52;
@@ -94,26 +95,9 @@
   --sans: "Fira Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --margin-col: 9.5rem;   /* left column that holds section names */
-  --gutter: 2.5rem;
-  --measure: 35rem;       /* reading width */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0c1428;
-    --ink: #e7ebf5;
-    --muted: #9aa6c2;
-    --rule: #26324f;
-    --wash: #131d38;
-    --excite: #93aaff;
-    --emit: #4be3a4;
-
-    --tok-keyword: #93aaff;
-    --tok-string: #4be3a4;
-    --tok-number: #f2b27a;
-    --tok-comment: #8492b3;
-  }
+  --rail: 10.5rem;   /* left column holding dates and venues */
+  --gap: 2rem;
+  --photo: 12rem;    /* width of the picture on the home page */
 }
 
 /* ---------- Base ---------- */
@@ -127,7 +111,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 1rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -140,9 +124,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font: 400 1.125rem/1.55 var(--serif);
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -161,34 +143,43 @@ figure {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
 a {
-  color: var(--excite);
+  color: var(--link);
   text-decoration-line: underline;
   text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
   transition: color 0.18s ease;
 }
 
 a:hover {
-  color: var(--emit);
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--excite);
+a:focus-visible {
+  outline: 2px solid var(--link);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 ::selection {
-  background: var(--excite);
-  color: var(--paper);
+  background: #cfd9ff;
 }
 
 .wrap {
-  max-width: 66rem;
+  width: calc(100% - 5rem);
+  max-width: 56rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
 }
 
 .skip {
@@ -197,8 +188,7 @@ button:focus-visible {
   top: -4rem;
   padding: 0.5rem 0.75rem;
   background: var(--paper);
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  font: 0.875rem var(--sans);
 }
 
 .skip:focus {
@@ -213,9 +203,8 @@ button:focus-visible {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.35rem 1.5rem;
-  padding-block: 1.5rem;
-  font-family: var(--sans);
-  font-size: 0.9375rem;
+  padding-block: 1.5rem 0;
+  font: 0.875rem var(--sans);
 }
 
 .site-header nav {
@@ -223,170 +212,107 @@ button:focus-visible {
 }
 
 .site-header ul,
-.site-footer ul,
-.contact {
+.contacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  gap: 0.25rem 1.4rem;
   padding: 0;
   list-style: none;
 }
 
 .site-header a {
-  color: var(--ink);
+  color: var(--muted);
   text-decoration-line: none;
 }
 
 .site-header a:hover {
-  color: var(--emit);
+  color: var(--link-hover);
   text-decoration-line: underline;
 }
 
 .site-header .home {
+  color: var(--ink);
+  font: 600 1.125rem var(--serif);
   white-space: nowrap;
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  font-weight: 600;
 }
 
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  margin-top: 2rem;
-  padding-block: 2rem 3rem;
-  border-top: 1px solid var(--rule);
+  padding-block: 3rem;
   color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  font: 0.8125rem/1.55 var(--sans);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Home: name, contacts, about text and picture ---------- */
 
 .hero {
   display: grid;
-  grid-template-columns: var(--margin-col) minmax(0, 1fr) minmax(18rem, 25rem);
-  column-gap: var(--gutter);
-  align-items: start;
-  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) var(--photo);
+  grid-template-areas:
+    "head head"
+    "bio  photo";
+  gap: 2.25rem var(--gap);
+  padding-top: 2.25rem;
 }
 
-.hero-text {
-  grid-column: 2;
+.hero-head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
 }
 
 .hero h1,
 .page-head h1 {
-  font-size: clamp(2.75rem, 1.5rem + 4.4vw, 4.5rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 
-.lede {
-  max-width: 26rem;
-  margin-top: 1.75rem;
-  font-size: 1.375rem;
-  line-height: 1.42;
+.contacts {
+  align-items: baseline;
+  font: 0.9375rem var(--sans);
 }
 
-.contact {
-  margin-top: 1.75rem;
-  font-family: var(--sans);
-  font-size: 0.9375rem;
+.bio {
+  grid-area: bio;
+  max-width: 37rem;
+}
+
+.bio > p + p {
+  margin-top: 0.75rem;
+}
+
+.headline {
+  color: var(--muted);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.bio > .headline + p {
+  margin-top: 0.9rem;
 }
 
 .portrait {
-  grid-column: 3;
-}
-
-.portrait canvas {
+  grid-area: photo;
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
-  cursor: crosshair;
-  touch-action: manipulation;
+  object-fit: cover;
+  border-radius: 4px;
+  align-self: start;
 }
 
-.portrait figcaption {
-  margin-top: 0.75rem;
-  padding-left: 30px; /* lines up with the plot's left axis */
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.portrait figcaption b {
-  font-weight: 600;
-}
-
-.eq {
-  white-space: nowrap;
-}
-
-.portrait button {
-  margin-top: 0.75rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--excite);
-  font: 400 0.8125rem/1.4 var(--sans);
-  cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.portrait button:hover {
-  border-color: currentColor;
-  color: var(--emit);
-}
-
-/* ---------- Sections: name in the margin, content beside it ---------- */
-
-.section {
-  display: grid;
-  grid-template-columns: var(--margin-col) minmax(0, 1fr);
-  column-gap: var(--gutter);
-  align-items: start;
-  padding-block: 3.25rem;
-  border-top: 1px solid var(--rule);
-}
-
-.section > h2,
-.section > .margin {
-  position: sticky;
-  top: 1.5rem;
-}
-
-.section > h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.section > .margin {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.section > .margin p + p {
-  margin-top: 0.15rem;
-}
-
-.body {
-  max-width: var(--measure);
-}
-
-.body > p + p {
-  margin-top: 1rem;
-}
-
-/* Short labelled facts under the About text */
+/* Short labelled facts under the about text */
 .facts {
-  margin-top: 2rem;
+  margin-top: 1.75rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -394,15 +320,14 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
   column-gap: 1rem;
-  padding-block: 0.7rem;
+  padding-block: 0.6rem;
   border-bottom: 1px solid var(--rule);
 }
 
 .facts dt {
   padding-top: 0.2rem;
   color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  font: 0.8125rem/1.55 var(--sans);
 }
 
 .facts dd {
@@ -410,140 +335,158 @@ button:focus-visible {
   line-height: 1.5;
 }
 
-/* An entry: a lab, a project or a post */
-.entry + .entry,
-.posts li + li {
-  margin-top: 2rem;
+/* ---------- Sections ---------- */
+
+.section {
+  margin-top: 3.5rem;
 }
 
-.entry-head {
+.section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0 1.5rem;
+  gap: 0.35rem 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule-strong);
 }
 
-.entry-head h3,
-.entry-head h4 {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.4;
+.section-head h2 {
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
 }
 
-.entry-head a {
+.utility {
+  font: 0.8125rem var(--sans);
+}
+
+.subhead {
+  margin-top: 2.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* A row: date or venue in the left rail, the entry beside it */
+.row {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.meta {
+  padding-top: 0.28rem;
+  color: var(--muted);
+  font: 0.8125rem/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta span {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.row h3,
+.row h4 {
+  font-size: 1.25rem;
+  line-height: 1.28;
+}
+
+.row h3 a,
+.row h4 a {
+  color: inherit;
   text-decoration-line: none;
 }
 
-.entry-head a:hover {
+.row h3 a:hover,
+.row h4 a:hover {
+  color: var(--link-hover);
   text-decoration-line: underline;
 }
 
-.when,
-.where {
+.sub {
+  margin-top: 0.25rem;
   color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
-.when {
-  font-variant-numeric: tabular-nums;
+.authors strong {
+  color: var(--ink);
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.where {
-  margin-top: 0.1rem;
-}
-
-.entry > p:not(.where):not(.links),
-.posts li > p {
-  margin-top: 0.5rem;
+.summary {
+  margin-top: 0.55rem;
+  max-width: 40rem;
+  font-size: 1.0625rem;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-top: 0.5rem;
-  font-family: var(--sans);
-  font-size: 0.875rem;
+  gap: 0.2rem 1.25rem;
+  margin-top: 0.55rem;
+  font: 0.8125rem/1.55 var(--sans);
 }
 
-.subhead {
-  margin-top: 3rem;
-  margin-bottom: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  font-size: 1.1875rem;
+.empty {
+  padding-block: 1.25rem;
+  color: var(--muted);
   font-style: italic;
-  font-weight: 400;
-}
-
-/* Publications, set like a reference list */
-.refs {
-  padding: 0;
-  list-style: none;
-}
-
-.refs li + li {
-  margin-top: 1.25rem;
-}
-
-.refs strong {
-  font-weight: 600;
-}
-
-.refs cite {
-  font-style: italic;
-}
-
-.refs .links {
-  margin-top: 0.3rem;
-}
-
-.posts {
-  padding: 0;
-  list-style: none;
 }
 
 /* ---------- Thoughts index, 404 ---------- */
 
 .page-head {
-  padding-block: clamp(2rem, 6vw, 4rem) clamp(2.5rem, 6vw, 4rem);
-  padding-left: calc(var(--margin-col) + var(--gutter));
+  padding-top: 2.25rem;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
 }
 
 /* ---------- A post ---------- */
 
 .post {
-  border-top: 0;
-  padding-top: clamp(2rem, 6vw, 4rem);
+  max-width: 40rem;
+  padding-top: 2.25rem;
 }
 
-.post .body > h1 {
-  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.25rem);
-  font-weight: 400;
+.post-head .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding-top: 0;
+}
+
+.post-head h1 {
+  margin-top: 0.5rem;
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 2.9rem);
   line-height: 1.08;
-  letter-spacing: -0.012em;
-}
-
-.post .margin {
-  padding-top: 0.9rem;
+  letter-spacing: -0.02em;
 }
 
 .prose {
-  margin-top: 2.25rem;
+  margin-top: 2rem;
 }
 
 .prose > * + * {
-  margin-top: 1.1rem;
+  margin-top: 1.05rem;
 }
 
 .prose h2,
 .prose h3 {
-  margin-top: 2.5rem;
-  font-weight: 600;
+  margin-top: 2.4rem;
   line-height: 1.3;
 }
 
@@ -552,7 +495,7 @@ button:focus-visible {
 }
 
 .prose h3 {
-  font-size: 1.1875rem;
+  font-size: 1.2rem;
 }
 
 .prose ul,
@@ -576,11 +519,6 @@ button:focus-visible {
   display: block;
   max-width: 100%;
   height: auto;
-}
-
-.prose figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
 }
 
 .prose hr {
@@ -632,24 +570,28 @@ button:focus-visible {
   font-size: 0.875rem;
 }
 
-/* Equations: sized to sit level with the text around them */
+/* Equations: sized to sit level with the text, and scroll if too wide */
 .prose .katex {
   font-size: 1.04em;
 }
 
-/* Equations: let a long one scroll instead of breaking the page */
-.prose .katex-display {
-  margin-block: 1.4rem;
-  padding-block: 0.15rem;
+.prose .equation {
   overflow-x: auto;
   overflow-y: hidden;
+  padding-block: 0.15rem;
+}
+
+.prose .equation .katex-display {
+  margin-block: 0.4rem;
 }
 
 .prose .footnotes {
   margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
   font-size: 1rem;
+}
+
+.prose .footnotes hr {
+  margin-block: 0 1.25rem;
 }
 
 .prose sup {
@@ -663,130 +605,130 @@ button:focus-visible {
   font-size: 1rem;
 }
 
-/* Code colours (classes come from Rouge, Jekyll's highlighter) */
-.highlight .k,
-.highlight .kd,
-.highlight .kn,
-.highlight .kr,
-.highlight .kc,
-.highlight .kt,
-.highlight .ow,
-.highlight .nt {
+/* Code colours (class names come from Chroma, Hugo's highlighter) */
+.chroma .k,
+.chroma .kd,
+.chroma .kn,
+.chroma .kr,
+.chroma .kc,
+.chroma .kt,
+.chroma .ow,
+.chroma .nt {
   color: var(--tok-keyword);
 }
 
-.highlight .s,
-.highlight .s1,
-.highlight .s2,
-.highlight .sb,
-.highlight .sd,
-.highlight .se,
-.highlight .si,
-.highlight .sa {
+.chroma .s,
+.chroma .s1,
+.chroma .s2,
+.chroma .sb,
+.chroma .sd,
+.chroma .se,
+.chroma .si,
+.chroma .sa {
   color: var(--tok-string);
 }
 
-.highlight .m,
-.highlight .mi,
-.highlight .mf,
-.highlight .mh,
-.highlight .mo,
-.highlight .il {
+.chroma .m,
+.chroma .mi,
+.chroma .mf,
+.chroma .mh,
+.chroma .mo,
+.chroma .il {
   color: var(--tok-number);
 }
 
-.highlight .c,
-.highlight .c1,
-.highlight .cm,
-.highlight .ch,
-.highlight .cs {
+.chroma .c,
+.chroma .c1,
+.chroma .cm,
+.chroma .ch,
+.chroma .cs {
   color: var(--tok-comment);
   font-style: italic;
 }
 
-.highlight .nf,
-.highlight .nc {
+.chroma .nf,
+.chroma .nc {
   font-weight: 600;
 }
 
 /* ---------- Smaller screens ---------- */
 
-/* Tablets: section names move above their content */
-@media (max-width: 60rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-  }
-
-  .hero-text {
-    grid-column: 1;
-  }
-
-  .portrait {
-    grid-column: 2;
-  }
-
-  .section {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.25rem;
-    padding-block: 2.75rem;
-  }
-
-  .section > h2,
-  .section > .margin {
-    position: static;
-  }
-
-  .section > h2 {
-    font-size: 1.5rem;
-  }
-
-  .post .margin {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    padding-top: 0;
-  }
-
-  .page-head {
-    padding-left: 0;
+@media (max-width: 56rem) {
+  :root {
+    --rail: 8rem;
+    --gap: 1.25rem;
+    --photo: 10rem;
   }
 }
 
-/* Phones: one column */
 @media (max-width: 44rem) {
   body {
     font-size: 1.0625rem;
   }
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.5rem;
-  }
-
-  .portrait {
-    grid-column: 1;
-    max-width: 26rem;
+  .wrap {
+    width: calc(100% - 2.5rem);
   }
 
   .site-header nav {
     margin-left: 0;
   }
 
-  .lede {
-    font-size: 1.25rem;
+  /* Picture moves up beside the name; the text runs full width below */
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 26vw, 8rem);
+    grid-template-areas:
+      "head photo"
+      "bio  bio";
+    gap: 1.5rem 1.25rem;
+    padding-top: 1.75rem;
+  }
+
+  .hero-head {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: center;
+    gap: 0.75rem;
+  }
+
+  .contacts {
+    font-size: 0.875rem;
+  }
+
+  .section {
+    margin-top: 2.75rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.65rem;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+    padding-block: 1.1rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    padding-top: 0;
+  }
+
+  .facts > div {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a,
-  .portrait button {
+  a {
     transition: none;
   }
 }
 
 @media print {
   .site-header nav,
-  .portrait button,
   .skip {
     display: none;
   }

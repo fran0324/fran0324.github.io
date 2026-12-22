@@ -1,0 +1,6 @@
+{{- /* A row of small links. Expects a list of { label, url }. */ -}}
+{{- with . }}
+<p class="links">
+  {{- range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end -}}
+</p>
+{{- end }}

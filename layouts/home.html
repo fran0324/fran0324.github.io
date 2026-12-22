@@ -1,0 +1,129 @@
+{{ define "main" }}
+<section class="hero" id="about">
+  <div class="hero-head">
+    <h1>{{ site.Title }}</h1>
+    <ul class="contacts">
+      {{- with site.Params.email }}
+      <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+      {{- end }}
+      {{- with site.Params.github }}
+      <li><a href="https://github.com/{{ . }}">GitHub</a></li>
+      {{- end }}
+      {{- with site.Params.linkedin }}
+      <li><a href="{{ . }}">LinkedIn</a></li>
+      {{- end }}
+    </ul>
+  </div>
+
+  <div class="bio">
+    {{- with site.Params.headline }}
+    <p class="headline">{{ . }}</p>
+    {{- end }}
+    {{ .Content }}
+
+    {{- with hugo.Data.facts }}
+    <dl class="facts">
+      {{- range . }}
+      <div>
+        <dt>{{ .label }}</dt>
+        <dd>{{ .text | markdownify }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end }}
+  </div>
+
+  {{- with site.Params.photo }}
+  <img class="portrait" src="{{ . | relURL }}" alt="{{ site.Title }}" width="640" height="640">
+  {{- end }}
+</section>
+
+<section class="section" id="research">
+  <div class="section-head">
+    <h2>Research</h2>
+  </div>
+
+  {{- range hugo.Data.research }}
+  <article class="row">
+    <p class="meta">{{ .dates }}</p>
+    <div>
+      <h3>{{ if .url }}<a href="{{ .url }}">{{ .lab }}</a>{{ else }}{{ .lab }}{{ end }}</h3>
+      <p class="sub">{{ .role }}, {{ .institution }}</p>
+      <p class="summary">{{ .summary | markdownify }}</p>
+    </div>
+  </article>
+  {{- end }}
+
+  {{- with hugo.Data.publications }}
+  <h3 class="subhead" id="publications">Publications</h3>
+  {{- range . }}
+  {{- $first := index (.links | default slice) 0 }}
+  <article class="row">
+    <p class="meta"><span>{{ .venue }}</span> {{ .year }}</p>
+    <div>
+      <h4>{{ with $first }}<a href="{{ .url }}">{{ end }}{{ .title }}{{ with $first }}</a>{{ end }}</h4>
+      <p class="sub authors">{{ .authors | markdownify }}</p>
+      {{- with .citation }}
+      <p class="sub">{{ . }}</p>
+      {{- end }}
+      {{- partial "links.html" .links }}
+    </div>
+  </article>
+  {{- end }}
+  {{- end }}
+
+  {{- with hugo.Data.projects }}
+  <h3 class="subhead" id="projects">Projects</h3>
+  {{- range . }}
+  <article class="row">
+    <p class="meta">{{ .dates }}</p>
+    <div>
+      <h4>{{ .title }}</h4>
+      <p class="sub">{{ .context }}</p>
+      <p class="summary">{{ .summary | markdownify }}</p>
+      {{- partial "links.html" .links }}
+    </div>
+  </article>
+  {{- end }}
+  {{- end }}
+</section>
+
+{{- $posts := (where site.RegularPages "Section" "thoughts").ByDate.Reverse }}
+<section class="section" id="thoughts">
+  <div class="section-head">
+    <h2>Thoughts</h2>
+    {{- if gt (len $posts) 6 }}
+    <a class="utility" href="{{ "thoughts/" | relURL }}">All {{ len $posts }} thoughts</a>
+    {{- end }}
+  </div>
+
+  {{- range first 6 $posts }}
+  {{- partial "post-row.html" (dict "page" . "dateFormat" "Jan 2, 2006") }}
+  {{- else }}
+  <p class="empty">Nothing published yet.</p>
+  {{- end }}
+</section>
+
+<section class="section" id="readings">
+  <div class="section-head">
+    <h2>Readings</h2>
+  </div>
+
+  {{- range hugo.Data.readings }}
+  <article class="row">
+    <p class="meta">{{ with .kind }}<span>{{ . }}</span> {{ end }}{{ .when }}</p>
+    <div>
+      <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+      {{- with .author }}
+      <p class="sub">{{ . }}</p>
+      {{- end }}
+      {{- with .note }}
+      <p class="summary">{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+  </article>
+  {{- else }}
+  <p class="empty">Nothing listed yet.</p>
+  {{- end }}
+</section>
+{{ end }}

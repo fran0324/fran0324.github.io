@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-head">
+    <p class="meta">
+      {{- with .Parent }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+      {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{- end }}
+    </p>
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="post-nav" aria-label="More thoughts">
+    {{- with .NextInSection }}
+    <p>Newer: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    {{- end }}
+    {{- with .PrevInSection }}
+    <p>Older: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    {{- end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

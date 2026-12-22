@@ -1,5 +1,5 @@
 // Renders the equations in a post with KaTeX.
-// Jekyll turns $$...$$ in Markdown into \( ... \) inline and \[ ... \] on its own line.
+// Hugo passes $...$ and $$...$$ through as \( ... \) and \[ ... \].
 (function () {
   "use strict";
   var prose = document.querySelector(".prose");

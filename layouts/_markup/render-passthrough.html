@@ -1,0 +1,7 @@
+{{- /* An equation in Markdown. Marks the page so the layout loads KaTeX. */ -}}
+{{- .Page.Store.Set "hasMath" true -}}
+{{- if eq .Type "block" -}}
+<div class="equation">\[{{ .Inner }}\]</div>
+{{- else -}}
+\({{ .Inner }}\)
+{{- end -}}

@@ -1,0 +1,10 @@
+{{- /* One post in a list. Expects a dict: page, dateFormat. */ -}}
+<article class="row">
+  <p class="meta"><time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format .dateFormat }}</time></p>
+  <div>
+    <h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+    {{- with .page.Description }}
+    <p class="summary">{{ . }}</p>
+    {{- end }}
+  </div>
+</article>

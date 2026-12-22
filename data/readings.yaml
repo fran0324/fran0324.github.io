@@ -1,0 +1,21 @@
+# Readings, in the order they should appear (newest first works well).
+# Shown in the Readings section of the home page.
+#
+# Fields:
+#   title   the book, paper or essay                       (required)
+#   author  who wrote it
+#   when    what goes in the left margin, e.g. 2026 or "Reading now"
+#   kind    Book, Paper, Essay, Lecture notes ...
+#   url     a link, if there is one
+#   note    a sentence on why it is worth reading (Markdown allowed)
+#
+# To add one, remove the "[]" line below and add entries shaped like this:
+#
+# - title: The Title
+#   author: First Last
+#   when: 2026
+#   kind: Book
+#   url: https://example.com
+#   note: One sentence on what stayed with you.
+
+[]
