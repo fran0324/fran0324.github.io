@@ -13,7 +13,7 @@ GitHub Actions**.
 | To change…                              | Edit…                        |
 | --------------------------------------- | ---------------------------- |
 | About text on the home page             | `content/_index.md`          |
-| Headline, email, Google Scholar, GitHub, LinkedIn, photo | `hugo.toml` |
+| Email, Google Scholar, GitHub, LinkedIn, photo | `hugo.toml` |
 | Teaching and community                  | `data/activities.yaml`       |
 | Labs in the Research section            | `data/research.yaml`         |
 | Publications                            | `data/publications.yaml`     |

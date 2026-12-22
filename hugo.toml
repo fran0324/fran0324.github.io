@@ -7,8 +7,6 @@ disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [params]
-  # One line under your name on the home page, and in the browser tab.
-  headline = "Physics, Math, and CS @ Harvard"
   # Shown to search engines and in link previews.
   description = "Francesco Plastina studies physics, mathematics and computer science at Harvard, and works at the intersection of neuroscience and AI."
   # Contact links. Delete a line to hide that link.

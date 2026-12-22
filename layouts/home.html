@@ -88,19 +88,14 @@
     <h2>Teaching and community</h2>
   </div>
 
-  {{- range . }}
-  {{- $first := index (.links | default slice) 0 }}
-  <article class="row">
-    <p class="meta"><span>{{ .kind }}</span> {{ .when }}</p>
+  <dl class="facts">
+    {{- range . }}
     <div>
-      <h3>{{ with $first }}<a href="{{ .url }}">{{ end }}{{ .title }}{{ with $first }}</a>{{ end }}</h3>
-      {{- with .detail }}
-      <p class="sub">{{ . }}</p>
-      {{- end }}
-      {{- partial "links.html" .links }}
+      <dt>{{ .label }}</dt>
+      <dd>{{ .text | markdownify }}</dd>
     </div>
-  </article>
-  {{- end }}
+    {{- end }}
+  </dl>
 </section>
 {{- end }}
 
