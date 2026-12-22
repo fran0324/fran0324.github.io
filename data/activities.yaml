@@ -1,0 +1,25 @@
+# Teaching and community, shown in their own section below Research.
+# Fields:
+#   kind    the label in the left margin (Teaching, Community ...)
+#   when    dates, shown under the label (optional)
+#   title   what it is
+#   detail  your role or the department (optional)
+#   links   a list of { label, url } pairs (optional); the title links to the first one
+
+- kind: Teaching
+  when: Jan 2026 – present
+  title: Course assistant, Quantum Mechanics I
+  detail: Harvard Physics Department
+
+- kind: Community
+  title: Harvard Undergraduate Computational Neuroscience Society
+  detail: Co-president
+
+- kind: Community
+  title: Harvard AI Safety Fellowship
+
+- kind: Community
+  title: Harvard Undergraduate Italian Society
+  links:
+    - label: Instagram
+      url: https://www.instagram.com/harvardundergraditaliansociety/

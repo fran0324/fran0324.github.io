@@ -4,41 +4,31 @@
     <h1>{{ site.Title }}</h1>
     <ul class="contacts">
       {{- with site.Params.email }}
-      <li class="email-item"><a class="email" href="mailto:{{ . }}">{{ . }}</a></li>
+      <li><a href="mailto:{{ . }}" aria-label="Email {{ . }}" title="{{ . }}">{{ partial "icon.html" "envelope" }}</a></li>
       {{- end }}
       {{- with site.Params.scholar }}
-      <li><a class="icon" href="{{ . }}" aria-label="Google Scholar" title="Google Scholar">{{ partial "icon.html" "google-scholar" }}</a></li>
+      <li><a href="{{ . }}" aria-label="Google Scholar" title="Google Scholar">{{ partial "icon.html" "google-scholar" }}</a></li>
       {{- end }}
       {{- with site.Params.github }}
-      <li><a class="icon" href="https://github.com/{{ . }}" aria-label="GitHub" title="GitHub">{{ partial "icon.html" "github" }}</a></li>
+      <li><a href="https://github.com/{{ . }}" aria-label="GitHub" title="GitHub">{{ partial "icon.html" "github" }}</a></li>
       {{- end }}
       {{- with site.Params.linkedin }}
-      <li><a class="icon" href="{{ . }}" aria-label="LinkedIn" title="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>
+      <li><a href="{{ . }}" aria-label="LinkedIn" title="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>
       {{- end }}
     </ul>
   </div>
 
   <div class="bio">
-    {{- with site.Params.headline }}
-    <p class="headline">{{ . }}</p>
+    {{- with site.Params.photo }}
+    <img class="portrait" src="{{ . | relURL }}" alt="{{ site.Title }}" width="640" height="640">
     {{- end }}
-    {{ .Content }}
-
-    {{- with hugo.Data.facts }}
-    <dl class="facts">
-      {{- range . }}
-      <div>
-        <dt>{{ .label }}</dt>
-        <dd>{{ .text | markdownify }}</dd>
-      </div>
+    <div class="bio-text">
+      {{- with site.Params.headline }}
+      <p class="headline">{{ . }}</p>
       {{- end }}
-    </dl>
-    {{- end }}
+      {{ .Content }}
+    </div>
   </div>
-
-  {{- with site.Params.photo }}
-  <img class="portrait" src="{{ . | relURL }}" alt="{{ site.Title }}" width="640" height="640">
-  {{- end }}
 </section>
 
 <section class="section" id="research">
@@ -53,6 +43,7 @@
       <h3>{{ if .url }}<a href="{{ .url }}">{{ .lab }}</a>{{ else }}{{ .lab }}{{ end }}</h3>
       <p class="sub">{{ .role }}, {{ .institution }}</p>
       <p class="summary">{{ .summary | markdownify }}</p>
+      {{- partial "links.html" .links }}
     </div>
   </article>
   {{- end }}
@@ -90,6 +81,28 @@
   {{- end }}
   {{- end }}
 </section>
+
+{{- with hugo.Data.activities }}
+<section class="section" id="community">
+  <div class="section-head">
+    <h2>Teaching and community</h2>
+  </div>
+
+  {{- range . }}
+  {{- $first := index (.links | default slice) 0 }}
+  <article class="row">
+    <p class="meta"><span>{{ .kind }}</span> {{ .when }}</p>
+    <div>
+      <h3>{{ with $first }}<a href="{{ .url }}">{{ end }}{{ .title }}{{ with $first }}</a>{{ end }}</h3>
+      {{- with .detail }}
+      <p class="sub">{{ . }}</p>
+      {{- end }}
+      {{- partial "links.html" .links }}
+    </div>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
 
 {{- $posts := (where site.RegularPages "Section" "thoughts").ByDate.Reverse }}
 <section class="section" id="thoughts">

@@ -1,5 +1,6 @@
 # Research experience, newest first. Shown in the Research section of the home page.
-# Fields: lab, url (optional), institution, role, dates, summary (Markdown allowed).
+# Fields: lab, url (optional), institution, role, dates, summary (Markdown allowed),
+# and links: a list of { label, url } pairs (optional).
 
 - lab: Rajan Lab
   url: https://rajanlab.com
@@ -33,6 +34,9 @@
     plasticity. Developed optogenetic tools to record glutamate, GABA and
     voltage in neurons simultaneously, using genetically encoded indicators
     and fluorescence microscopy.
+  links:
+    - label: Instagram post
+      url: https://www.instagram.com/p/DQuf_16j9Ei/
 
 - lab: Human Values Project
   url: https://zaklab.org/human-values.html
