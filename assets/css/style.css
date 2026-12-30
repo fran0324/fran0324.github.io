@@ -441,6 +441,63 @@ a:focus-visible {
   font-style: italic;
 }
 
+/* Projects: a paragraph of questions, and the chosen project underneath */
+.credit {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.questions {
+  padding-block: 1.2rem 0.9rem;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.questions a {
+  text-decoration-thickness: 1px;
+}
+
+.questions a:nth-child(even) {
+  color: var(--ink);
+}
+
+.questions a:hover {
+  color: var(--link-hover);
+}
+
+.questions a[aria-current] {
+  background: #e3e9ff;
+  box-shadow: 0 0 0 0.12em #e3e9ff;
+  border-radius: 2px;
+}
+
+.answers {
+  min-height: 11rem;
+}
+
+.project {
+  margin: 0.5rem 0 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--link);
+  scroll-margin-bottom: 1rem;
+}
+
+.project h3 {
+  font-size: 1.25rem;
+  line-height: 1.28;
+}
+
+.project p {
+  max-width: 42rem;
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.project .credit {
+  font-size: 1rem;
+}
+
 /* Short labelled lines (Teaching, Community) */
 .facts > div {
   display: grid;
@@ -719,6 +776,10 @@ a:focus-visible {
 
   .section-head h2 {
     font-size: 1.65rem;
+  }
+
+  .questions {
+    font-size: 1.15rem;
   }
 
   .row {

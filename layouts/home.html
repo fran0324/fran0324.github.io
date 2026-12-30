@@ -65,22 +65,35 @@
   </article>
   {{- end }}
   {{- end }}
-
-  {{- with hugo.Data.projects }}
-  <h3 class="subhead" id="projects">Projects</h3>
-  {{- range . }}
-  <article class="row">
-    <p class="meta">{{ .dates }}</p>
-    <div>
-      <h4>{{ .title }}</h4>
-      <p class="sub">{{ .context }}</p>
-      <p class="summary">{{ .summary | markdownify }}</p>
-      {{- partial "links.html" .links }}
-    </div>
-  </article>
-  {{- end }}
-  {{- end }}
 </section>
+
+{{- with hugo.Data.projects }}
+<section class="section" id="projects">
+  <div class="section-head">
+    <h2>Projects</h2>
+    <p class="credit">format borrowed from <a href="https://vpepe.github.io/">Valerio Pepe</a></p>
+  </div>
+
+  <p class="questions">
+    {{- range . }}
+    <a href="#{{ .id }}">{{ .question }}</a>
+    {{- end }}
+  </p>
+
+  <div class="answers">
+    {{- range . }}
+    <article class="project" id="{{ .id }}">
+      <h3>{{ .title }}</h3>
+      <p>{{ .summary | markdownify }}</p>
+      {{- with .credit }}
+      <p class="credit">{{ . }}</p>
+      {{- end }}
+      {{- partial "links.html" .links }}
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
 
 {{- with hugo.Data.activities }}
 <section class="section" id="community">

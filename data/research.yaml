@@ -8,9 +8,12 @@
   role: Undergraduate researcher
   dates: Oct 2026 – present
   summary: >-
-    Representation learning and world modeling in recurrent neural networks
-    trained on cognitive tasks. The goal is to understand how the internal
-    dynamics a network learns relate to neural computation.
+    Studying whether training a network to predict the world makes it learn a
+    world model, meaning internal dynamics that match the world's. In linear
+    recurrent networks trained to predict an object's location, it need not:
+    many solutions predict equally well, and most are not world models. Showed
+    which regularization terms remove this degeneracy and characterized when
+    prediction does yield a world model, with connections to Kalman filters.
 
 - lab: Shapiro Lab
   url: https://shapirolab.caltech.edu

@@ -1,60 +1,69 @@
-# Selected projects, newest first.
-# Fields: title, context, dates, summary (Markdown allowed),
-# and links: a list of { label, url } pairs (optional). For a file you host
-# on the site, put it in static/files/ and write the url as files/name.pdf.
+# Projects, newest first. Each one is shown as a question; clicking the
+# question reveals the project underneath.
+# Fields:
+#   id        short name used in the page address (letters and dashes, unique)
+#   question  the question the project answers
+#   title     the project's title
+#   summary   two or three sentences (Markdown allowed)
+#   credit    collaborators and course, in italics under the summary (optional)
+#   links     a list of { label, url } pairs. For a file you host on the site,
+#             put it in static/files/ and write the url as files/name.pdf.
 
-- title: MKRT (MegaKernel RunTime)
-  context: CS 2430 final project, Harvard, with Enzo Carminati and Mahdi Nassereddine
-  dates: Fall 2026
+- id: megakernel
+  question: Can an entire robot policy run as a single GPU kernel?
+  title: "MKRT: A Persistent Megakernel for Robot-Policy Inference"
   summary: >-
-    A GPU runtime that runs a whole π0.5 robot-policy inference (vision
-    encoder, language-model prefix and all ten denoising steps) as one
-    persistent kernel launch, in place of the thousands of small kernels that
-    the FlashRT runtime replays. It reproduces FlashRT's FP8 arithmetic bit
-    for bit, so the gain comes only from scheduling and data movement: on an
-    RTX 4090 laptop GPU with two cameras, GPU time per call fell from 31.8 ms
-    to 25.0 ms. A generator derives each GPU's plan from measurements of the
-    device.
-
-- title: A Dendrite-Inspired Third Factor for Abstracted Hebbian Learning in ANNs
-  context: Neuro 120 final project, Harvard, with Vandie A. Dumaboc and Diego L. Gonzalez Gauss
-  dates: Spring 2026
-  summary: >-
-    A local learning rule in which Hebbian-Oja plasticity is gated by a signal
-    that tracks increases in a neuron's activity, inspired by evidence that
-    dendrites act as a spike-rate accelerometer. In a single-neuron model the
-    gate bounds the total synaptic change during long unchanging inputs, where
-    plain Hebbian learning keeps accumulating it. In a PCA task the neuron
-    still learns the first principal component, with updates concentrated
-    around changes in activity. The rule does not make Hebbian networks
-    competitive with backpropagation on classification.
+    Built a GPU runtime that runs a whole π0.5 robot-policy call (vision
+    encoder, language-model prefix and ten denoising steps) as one persistent
+    kernel launch, where the FlashRT runtime replays 2,707 small kernels. Its
+    outputs match FlashRT's bit for bit, and on an RTX 4090 laptop GPU a call
+    drops from 31.80 to 25.01 ms of GPU time.
+  credit: With Enzo Carminati and Mahdi Nassereddine. Harvard CS 2430.
   links:
-    - label: Report (PDF)
+    - label: View PDF
+      url: https://github.com/fran0324/CS2430-final-project/blob/main/main.pdf
+
+- id: dendrites
+  question: Should a synapse learn only while its neuron's activity is rising?
+  title: A Dendrite-Inspired Third Factor for Abstracted Hebbian Learning in ANNs
+  summary: >-
+    Gated Hebbian-Oja plasticity with a signal that tracks increases in a
+    neuron's activity, inspired by evidence that dendrites act as spike-rate
+    accelerometers. The gate bounds synaptic change during long constant
+    inputs and still lets a single neuron learn the first principal component,
+    but does not make Hebbian networks competitive with backpropagation.
+  credit: With Vandie A. Dumaboc and Diego L. Gonzalez Gauss. Harvard Neuro 120.
+  links:
+    - label: View PDF
       url: files/neuro120-final-project-2026.pdf
     - label: Code
       url: https://github.com/fran0324/Neuro120finalproject
 
-- title: LLM translation of game rules
-  context: MIT 9.660, Computational Cognitive Science
-  dates: Nov – Dec 2025
+- id: game-rules
+  question: Can a language model turn a game's rules into code without changing how people play it?
+  title: Translation From Natural Language to Ludax through GenLM
   summary: >-
-    Built a GenLM pipeline that translates natural-language game rules into the
-    Ludax game-description language. Evaluated how faithful the translations
-    are with the Intuitive Gamer Model, comparing its predictions of player
-    behavior on the original and the translated games.
+    Tested whether a language model, constrained with GenLM, can translate
+    natural-language descriptions of "K-in-a-row" board games into the Ludax
+    game-description language. Checked each translation with the Intuitive
+    Gamer Model, comparing its predictions of player behavior on the original
+    and the translated game.
+  credit: MIT 9.660.
   links:
-    - label: Write-up (PDF)
+    - label: View PDF
       url: https://github.com/fran0324/MIT-9.660-project/blob/main/Translation_From_Natural_Language_to_Ludax_through_GenLM-3.pdf
 
-- title: Comparing segmentation models
-  context: NEURO 240, Harvard Medical School
-  dates: Feb – May 2025
+- id: segmentation
+  question: Do more accurate vision models pay closer attention to objects?
+  title: Comparative Analysis of Segmentation Models on the Human Visual Diet Dataset
   summary: >-
-    Benchmarked ResNet-18, DenseNet-121 and SegFormer-B0 on the Human Visual
-    Diet indoor-scene dataset in PyTorch. SegFormer reached 81% pixel accuracy
-    and 0.60 mIoU, against 74% and 0.50 for DenseNet and 57% and 0.38 for
-    ResNet. Grad-CAM and per-class self-attention maps showed that higher
-    accuracy did not come with more object-focused spatial attention.
+    Benchmarked ResNet-18, DenseNet-121 and SegFormer-B0 on indoor scenes from
+    the Human Visual Diet dataset. SegFormer was the most accurate (81% pixel
+    accuracy, 0.60 mIoU), but Grad-CAM and self-attention maps showed that
+    higher accuracy did not come with more object-focused attention.
+  credit: Harvard Neuro 240. Published in The Harvard Undergraduate Research Journal.
   links:
+    - label: View PDF
+      url: https://www.thurj.com/_files/ugd/60508d_f063a57faab44399b0f7056d53ad95cf.pdf
     - label: Code
       url: https://github.com/fran0324/Neuro-240-Project

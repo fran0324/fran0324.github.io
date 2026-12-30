@@ -19,7 +19,7 @@ it, so the page can show this README for about a minute after a change.
 | Teaching and community                  | `data/activities.yaml`       |
 | Labs in the Research section            | `data/research.yaml`         |
 | Publications                            | `data/publications.yaml`     |
-| Projects                                | `data/projects.yaml`         |
+| Projects (the questions and answers)    | `data/projects.yaml`         |
 | Readings                                | `data/readings.yaml`         |
 | Thoughts (posts)                        | files in `content/thoughts/` |
 | Colours, type, spacing                  | `assets/css/style.css` (variables near the top) |
