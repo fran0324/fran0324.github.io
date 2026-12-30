@@ -20,8 +20,8 @@ it, so the page can show this README for about a minute after a change.
 | Labs in the Research section            | `data/research.yaml`         |
 | Publications                            | `data/publications.yaml`     |
 | Projects (the questions and answers)    | `data/projects.yaml`         |
-| Readings                                | `data/readings.yaml`         |
-| Thoughts (posts)                        | files in `content/thoughts/` |
+| Readings (its own page, `/readings/`)   | `data/readings.yaml`         |
+| Thoughts (its own page, `/thoughts/`)   | files in `content/thoughts/` |
 | Colours, type, spacing                  | `assets/css/style.css` (variables near the top) |
 | Page structure                          | `layouts/`                   |
 
@@ -48,7 +48,7 @@ description: One sentence, shown under the title in the list of thoughts.
 The text of the note, in Markdown.
 ```
 
-It appears on the home page and at `/thoughts/some-title/` after the next
+It appears on the Thoughts page and at `/thoughts/some-title/` after the next
 push. You can do the whole thing in the browser with **Add file → Create new
 file** on GitHub. A post dated in the future, or with `draft: true`, stays
 hidden.

@@ -71,7 +71,6 @@
 <section class="section" id="projects">
   <div class="section-head">
     <h2>Projects</h2>
-    <p class="credit">format borrowed from <a href="https://vpepe.github.io/">Valerio Pepe</a></p>
   </div>
 
   <p class="questions">
@@ -111,43 +110,4 @@
   </dl>
 </section>
 {{- end }}
-
-{{- $posts := (where site.RegularPages "Section" "thoughts").ByDate.Reverse }}
-<section class="section" id="thoughts">
-  <div class="section-head">
-    <h2>Thoughts</h2>
-    {{- if gt (len $posts) 6 }}
-    <a class="utility" href="{{ "thoughts/" | relURL }}">All {{ len $posts }} thoughts</a>
-    {{- end }}
-  </div>
-
-  {{- range first 6 $posts }}
-  {{- partial "post-row.html" (dict "page" . "dateFormat" "Jan 2, 2006") }}
-  {{- else }}
-  <p class="empty">Nothing published yet.</p>
-  {{- end }}
-</section>
-
-<section class="section" id="readings">
-  <div class="section-head">
-    <h2>Readings</h2>
-  </div>
-
-  {{- range hugo.Data.readings }}
-  <article class="row">
-    <p class="meta">{{ with .kind }}<span>{{ . }}</span> {{ end }}{{ .when }}</p>
-    <div>
-      <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
-      {{- with .author }}
-      <p class="sub">{{ . }}</p>
-      {{- end }}
-      {{- with .note }}
-      <p class="summary">{{ . | markdownify }}</p>
-      {{- end }}
-    </div>
-  </article>
-  {{- else }}
-  <p class="empty">Nothing listed yet.</p>
-  {{- end }}
-</section>
 {{ end }}

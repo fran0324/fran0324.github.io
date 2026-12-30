@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="page-head">
+  <h1>{{ .Title }}</h1>
+</section>
+
+<section class="section listing">
+  {{- range hugo.Data.readings }}
+  <article class="row">
+    <p class="meta">{{ with .kind }}<span>{{ . }}</span> {{ end }}{{ .when }}</p>
+    <div>
+      <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+      {{- with .author }}
+      <p class="sub">{{ . }}</p>
+      {{- end }}
+      {{- with .note }}
+      <p class="summary">{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+  </article>
+  {{- else }}
+  <p class="empty">Nothing listed yet.</p>
+  {{- end }}
+</section>
+{{ end }}

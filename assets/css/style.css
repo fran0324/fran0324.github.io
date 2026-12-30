@@ -97,7 +97,7 @@
 
   --rail: 10.5rem;   /* left column holding dates and venues */
   --gap: 2rem;
-  --photo: 12rem;    /* width of the picture on the home page */
+  --photo: 8.5rem;   /* width of the picture on the home page */
 }
 
 /* ---------- Base ---------- */
@@ -230,6 +230,11 @@ a:focus-visible {
   text-decoration-line: underline;
 }
 
+.site-header a[aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .site-header .home {
   color: var(--ink);
   font: 600 1.125rem var(--serif);
@@ -305,7 +310,6 @@ a:focus-visible {
 .bio-text {
   grid-column: 1;
   grid-row: 1;
-  max-width: 37rem;
 }
 
 .bio-text > p + p {
@@ -444,7 +448,6 @@ a:focus-visible {
 /* Projects: a paragraph of questions, and the chosen project underneath */
 .credit {
   color: var(--muted);
-  font-size: 0.9375rem;
   font-style: italic;
 }
 
@@ -519,6 +522,11 @@ a:focus-visible {
 }
 
 /* ---------- Thoughts index, 404 ---------- */
+
+.listing {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--rule-strong);
+}
 
 .page-head {
   padding-top: 2.25rem;
@@ -733,7 +741,7 @@ a:focus-visible {
   :root {
     --rail: 8rem;
     --gap: 1.25rem;
-    --photo: 10rem;
+    --photo: 7.5rem;
   }
 }
 
@@ -766,7 +774,7 @@ a:focus-visible {
 
   .portrait {
     float: right;
-    width: clamp(6.5rem, 31vw, 9rem);
+    width: clamp(5.5rem, 26vw, 7.5rem);
     margin: 0.3rem 0 0.6rem 1rem;
   }
 

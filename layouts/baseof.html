@@ -39,8 +39,8 @@
       <ul>
         <li><a href="{{ "/" | relURL }}#research">Research</a></li>
         <li><a href="{{ "/" | relURL }}#projects">Projects</a></li>
-        <li><a href="{{ "/" | relURL }}#thoughts">Thoughts</a></li>
-        <li><a href="{{ "/" | relURL }}#readings">Readings</a></li>
+        <li><a href="{{ "thoughts/" | relURL }}"{{ if eq .Section "thoughts" }} aria-current="page"{{ end }}>Thoughts</a></li>
+        <li><a href="{{ "readings/" | relURL }}"{{ if eq .RelPermalink ("readings/" | relURL) }} aria-current="page"{{ end }}>Readings</a></li>
       </ul>
     </nav>
   </header>
